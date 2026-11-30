@@ -16,6 +16,14 @@
           document.documentElement.classList.add('dark')
       } catch (e) {}
     </script>
+    <script>
+      // One canonical URL per route: always the production host, no query string or trailing slash.
+      // Set here, not as static HTML, because every route is served this same index.html.
+      var c = document.createElement('link')
+      c.rel = 'canonical'
+      c.href = 'https://nakade.app' + (location.pathname.replace(/\/+$/, '') || '/')
+      document.head.appendChild(c)
+    </script>
   </head>
   <body>
     <div id="root"></div>
